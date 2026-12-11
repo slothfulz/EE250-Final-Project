@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LinguaSense pronunciation coach</title>
+  <style>
+    :root { color-scheme: light; }
+    body { font: 16px system-ui, sans-serif; max-width: 860px; margin: 2rem auto;
+           padding: 0 1rem; background: #fafafa; color: #202124; }
+    main { background: white; padding: 1.5rem; border-radius: 12px;
+           box-shadow: 0 2px 12px #0001; }
+    label { display: block; margin: .8rem 0; }
+    select, audio { width: 100%; max-width: 520px; }
+    button { padding: .65rem 1rem; border: 0; border-radius: 8px;
+             background: #2457d6; color: white; cursor: pointer; margin: .25rem .5rem .25rem 0; }
+    button.secondary { background: #5f6368; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .recording { color: #b00020; font-weight: 600; }
+    .score { font-size: 1.25rem; margin: .4rem 0; }
+    pre { white-space: pre-wrap; background: #f1f3f4; padding: 1rem; border-radius: 8px; }
+    .note, .subtle { color: #666; font-size: .9rem; }
+    .panel { margin: 1.25rem 0; padding: 1rem; border: 1px solid #e0e3e7;
+             border-radius: 10px; background: #fcfdff; }
+    .panel h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+    .trend-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+    .trend-item { min-width: 105px; padding: .55rem .7rem; border-radius: 8px;
+                  background: #eef2ff; border: 1px solid #dbe3ff; }
+    .trend-item strong { display: block; font-size: 1.1rem; }
+    .trend-item small { color: #5f6368; }
+    .band { font-weight: 650; }
+    #signal { display: block; width: 100%; max-width: 760px; height: 180px;
+              background: #111827; border-radius: 8px; }
+    .meter { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: .6rem; }
+    #level-bar { display: block; height: 100%; width: 0%; background: #2f80ed; transition: width 80ms linear; }
+    .status-line { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>LinguaSense</h1>
+    <p>Select the word you intend to pronounce. Scores are provisional similarity evidence, not probabilities of correctness.</p>
+
+    <label for="target">Target word
+      <select id="target">
+        <option value="come_here">Come here</option>
+        <option value="death">Death</option>
+        <option value="good_afternoon">Good afternoon</option>
+        <option value="good_morning">Good morning</option>
+        <option value="water">Water</option>
+        <option value="wachee">Wachee</option>
+      </select>
+    </label>
+
+    <section class="panel" aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference recording</h2>
+      <audio id="reference" controls preload="metadata"></audio>
+      <p id="reference-status" class="subtle">Loading reference…</p>
+    </section>
+
+    <section class="panel" aria-labelledby="microphone-heading">
+      <h2 id="microphone-heading">Microphone signal</h2>
+      <canvas id="signal" width="760" height="180" aria-label="Live microphone waveform"></canvas>
+      <div class="meter" aria-hidden="true"><span id="level-bar"></span></div>
+      <p id="level-text" class="subtle">Input level: idle</p>
+    </section>
+
+    <button id="start">Start recording</button>
+    <button id="stop" disabled>Stop recording</button>
+    <button id="assess" disabled>Assess attempt</button>
+    <button id="redo" class="secondary" disabled>Redo attempt</button>
+    <p id="status" class="status-line"></p>
+    <section id="result"></section>
+    <section class="panel" aria-labelledby="trend-heading">
+      <h2 id="trend-heading">Your attempt progress</h2>
+      <p id="trend-empty" class="subtle">Complete an assessment to see your recent scores for this word.</p>
+      <div id="trend" class="trend-row"></div>
+      <p class="subtle">This history is stored only in this browser. It is not added to the validation set.</p>
+    </section>
+    <p class="note">Start and stop send <code>linguasense/command</code> events. With <code>--mqtt-host</code>, they are published to the broker; otherwise they run in local simulation mode.</p>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let recorder, chunks = [], attemptId = null, blob = null;
+    let stream = null, audioContext = null, analyser = null, animationFrame = null;
+    const HISTORY_KEY = 'linguasense_attempt_history_v1';
+    const ACCEPTANCE_THRESHOLD = 31;
+    const STRONG_MATCH_THRESHOLD = 60;
+
+    function historyStore() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); }
+      catch (_) { return {}; }
+    }
+
+    function renderTrend() {
+      const history = (historyStore()[$('target').value] || []).slice(-5);
+      $('trend-empty').style.display = history.length ? 'none' : 'block';
+      $('trend').innerHTML = history.map((entry, index) => {
+        const score = Number(entry.score);
+        const label = entry.band === 'strong_match' ? 'Strong match'
+          : entry.band === 'preliminary_match' ? 'Preliminary match'
+          : 'Below threshold';
+        return '<div class="trend-item"><small>Attempt ' + (index + 1) + '</small>'
+          + '<strong>' + score.toFixed(1) + '</strong><small>' + label + '</small></div>';
+      }).join('');
+    }
+
+    function saveAttempt(result) {
+      const score = Number(result.overall_similarity);
+      if (!Number.isFinite(score)) return;
+      const threshold = Number(result.acceptance_threshold ?? ACCEPTANCE_THRESHOLD);
+      const band = result.match_band || (score >= STRONG_MATCH_THRESHOLD ? 'strong_match'
+        : score >= threshold ? 'preliminary_match' : 'below_threshold');
+      const store = historyStore();
+      const target = $('target').value;
+      const history = Array.isArray(store[target]) ? store[target] : [];
+      history.push({score, band, accepted: result.accepted ?? (band !== 'below_threshold'), timestamp: Date.now()});
+      store[target] = history.slice(-5);
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(store)); } catch (_) {}
+      renderTrend();
+    }
+
+    function referenceUrl() {
+      return '/api/reference?target_word=' + encodeURIComponent($('target').value);
+    }
+
+    function loadReference() {
+      const audio = $('reference');
+      const label = $('target').selectedOptions[0].textContent;
+      audio.src = referenceUrl();
+      audio.load();
+      $('reference-status').textContent = 'Reference for ' + label + '. Press play to listen.';
+    }
+
+    function drawSignal() {
+      if (!analyser) return;
+      const canvas = $('signal');
+      const context = canvas.getContext('2d');
+      const data = new Uint8Array(analyser.fftSize);
+      analyser.getByteTimeDomainData(data);
+      context.fillStyle = '#111827';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.lineWidth = 2;
+      context.strokeStyle = '#55d6be';
+      context.beginPath();
+      for (let i = 0; i < data.length; i++) {
+        const x = i * canvas.width / (data.length - 1);
+        const y = (data[i] - 128) * canvas.height / 256 + canvas.height / 2;
+        if (i === 0) context.moveTo(x, y); else context.lineTo(x, y);
+      }
+      context.stroke();
+      const rms = Math.sqrt(data.reduce((sum, value) => sum + ((value - 128) / 128) ** 2, 0) / data.length);
+      const percent = Math.min(100, Math.round(rms * 180));
+      $('level-bar').style.width = percent + '%';
+      $('level-text').textContent = 'Input level: ' + percent + '%';
+      animationFrame = requestAnimationFrame(drawSignal);
+    }
+
+    function stopSignal() {
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+      if (audioContext) audioContext.close();
+      audioContext = null; analyser = null;
+      $('level-bar').style.width = '0%';
+      $('level-text').textContent = 'Input level: stopped';
+    }
+
+    async function command(action) {
+      let response;
+      try {
+        response = await fetch('/api/command', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({action, attempt_id: attemptId, target_word: $('target').value})
+        });
+      } catch (_) {
+        throw Error('Could not reach the local dashboard server. Start it and reload this page.');
+      }
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'Command failed');
+      return result;
+    }
+
+    $('target').onchange = () => {
+      if (!recorder || recorder.state !== 'recording') loadReference();
+      renderTrend();
+    };
+    $('reference').onerror = () => {
+      $('reference-status').textContent = 'No playable reference was found for this target.';
+    };
+    loadReference();
+    renderTrend();
+
+    $('start').onclick = async () => {
+      try {
+        if (!navigator.mediaDevices?.getUserMedia) throw Error('Microphone recording is not supported by this browser.');
+        stream = await navigator.mediaDevices.getUserMedia({audio: true});
+        attemptId = 'attempt_' + Date.now();
+        await command('start');
+        recorder = new MediaRecorder(stream);
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 2048;
+        audioContext.createMediaStreamSource(stream).connect(analyser);
+        chunks = [];
+        recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+        recorder.onstop = () => {
+          blob = new Blob(chunks, {type: recorder.mimeType || 'audio/webm'});
+          stream.getTracks().forEach(track => track.stop());
+          stopSignal();
+          $('assess').disabled = false;
+        };
+        recorder.start();
+        drawSignal();
+        $('target').disabled = true;
+        $('start').disabled = true;
+        $('stop').disabled = false;
+        $('status').textContent = 'Recording…';
+        $('status').className = 'recording status-line';
+      } catch (error) {
+        if (stream) stream.getTracks().forEach(track => track.stop());
+        stopSignal();
+        $('status').textContent = error.message;
+        $('status').className = 'status-line';
+      }
+    };
+
+    $('stop').onclick = async () => {
+      try {
+        if (recorder?.state === 'recording') recorder.stop();
+        await command('stop');
+        $('target').disabled = false;
+        $('stop').disabled = true;
+        $('redo').disabled = false;
+        $('status').textContent = 'Recording stopped. Ready to assess.';
+        $('status').className = 'status-line';
+      } catch (error) {
+        $('status').textContent = error.message;
+        $('status').className = 'status-line';
+      }
+    };
+
+    $('redo').onclick = async () => {
+      try {
+        if (attemptId) await command('cancel');
+      } catch (_) {
+        // A local reset is still useful if the optional MQTT cancel cannot be sent.
+      }
+      recorder = null;
+      chunks = [];
+      blob = null;
+      attemptId = null;
+      stream = null;
+      stopSignal();
+      $('target').disabled = false;
+      $('start').disabled = false;
+      $('stop').disabled = true;
+      $('assess').disabled = true;
+      $('redo').disabled = true;
+      $('result').innerHTML = '';
+      $('status').textContent = 'Ready for a new attempt.';
+      $('status').className = 'status-line';
+    };
+
+    $('assess').onclick = async () => {
+      if (!blob) return;
+      const data = new FormData();
+      data.append('target_word', $('target').value);
+      data.append('attempt_id', attemptId);
+      data.append('audio', blob, 'attempt.webm');
+      $('status').textContent = 'Processing…';
+      $('result').innerHTML = '';
+      $('assess').disabled = true;
+      try {
+        const response = await fetch('/api/assess', {method: 'POST', body: data});
+        const result = await response.json();
+        if (!response.ok) throw Error(result.error || 'Assessment failed');
+        $('status').textContent = result.status;
+        $('redo').disabled = false;
+        saveAttempt(result);
+        const tips = (result.improvement_tips || []).map(tip => '<li>' + tip + '</li>').join('');
+        const score = Number(result.overall_similarity);
+        const threshold = Number(result.acceptance_threshold ?? ACCEPTANCE_THRESHOLD);
+        const matchBand = result.match_band || (Number.isFinite(score)
+          ? score >= STRONG_MATCH_THRESHOLD ? 'strong_match'
+          : score >= threshold ? 'preliminary_match' : 'below_threshold'
+          : 'unavailable');
+        const band = matchBand === 'strong_match' ? 'Strong match'
+          : matchBand === 'preliminary_match' ? 'Preliminary match'
+          : matchBand === 'below_threshold' ? 'Below preliminary threshold' : 'Unavailable';
+        const accepted = result.accepted ?? (matchBand !== 'below_threshold' && matchBand !== 'unavailable');
+        const decision = accepted ? 'meets the preliminary match threshold' : 'does not meet the preliminary match threshold';
+        $('result').innerHTML = '<div class="score">Acoustic: ' + (result.acoustic_similarity ?? 'unavailable') + '</div>'
+          + '<div class="score">Tonal: ' + (result.tonal_similarity ?? 'unavailable') + '</div>'
+          + '<div class="score">Overall: ' + (result.overall_similarity ?? 'unavailable') + '</div>'
+          + '<p class="band">Assessment band: ' + band + '</p>'
+          + '<p class="subtle">The score ' + decision + ' at ' + (result.acceptance_threshold ?? ACCEPTANCE_THRESHOLD) + '. This is relative similarity evidence, not a pronunciation-correctness label.</p>'
+          + '<p>' + result.feedback + '</p><h2>How to improve</h2><ul>' + tips + '</ul>'
+          + '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+      } catch (error) {
+        $('status').textContent = error.message;
+        $('assess').disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

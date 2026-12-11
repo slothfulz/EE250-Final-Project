@@ -7,8 +7,88 @@
 
 #include "led.h"
 #include "microphone.h"
+#include "audio_diagnostics.h"
+
+/* Set to 0 to restore the original repeating single-recording loop. */
+#define AUDIO_DIAGNOSTIC_MODE 1
 
 static int16_t audio_buffer[TOTAL_SAMPLES];
+
+static esp_err_t capture_and_report(const char *label,
+                                    audio_stats_t *stats)
+{
+    printf("\n%s\n", label);
+    led_on();
+    esp_err_t result = microphone_record(audio_buffer, TOTAL_SAMPLES);
+    led_off();
+
+    if (result != ESP_OK)
+    {
+        printf("Recording failed: %s\n", esp_err_to_name(result));
+        return result;
+    }
+
+    *stats = audio_compute_stats(audio_buffer, TOTAL_SAMPLES);
+    audio_print_stats(label, stats);
+    return ESP_OK;
+}
+
+static void run_audio_diagnostic(void)
+{
+    audio_stats_t silence_stats;
+    audio_stats_t speech_stats;
+
+    printf("\n=== LinguaSense microphone diagnostic ===\n");
+    printf("This compares a quiet capture with a spoken capture.\n");
+
+    while (1)
+    {
+        printf("\nRemain silent. Recording silence in 3 seconds...\n");
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        if (capture_and_report("silence", &silence_stats) != ESP_OK)
+        {
+            vTaskDelay(pdMS_TO_TICKS(2000));
+            continue;
+        }
+
+        printf("\nSpeak normally for the next 4 seconds...\n");
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        if (capture_and_report("speech", &speech_stats) != ESP_OK)
+        {
+            vTaskDelay(pdMS_TO_TICKS(2000));
+            continue;
+        }
+
+        printf("[diagnostic] %s\n",
+               audio_speech_contrast_passes(&silence_stats, &speech_stats)
+                   ? "PASS: speech is distinguishable without saturation"
+                   : "INCONCLUSIVE: inspect wiring, slot selection, alignment, and WAV audio");
+        printf("Repeat the pair after changing only one hardware or conversion variable.\n");
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+}
+
+static void run_original_loop(void)
+{
+    while (1)
+    {
+        printf("\nGet ready to speak...\n");
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        printf("Recording started!\n");
+
+        audio_stats_t stats;
+        if (capture_and_report("recording", &stats) != ESP_OK)
+        {
+            vTaskDelay(pdMS_TO_TICKS(2000));
+            continue;
+        }
+
+        printf("Recording complete!\n");
+        printf("Samples recorded: %d\n", TOTAL_SAMPLES);
+        printf("Audio size: %u bytes\n", (unsigned)sizeof(audio_buffer));
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+}
 
 void app_main(void)
 {
@@ -17,67 +97,9 @@ void app_main(void)
 
     printf("LinguaSense initialized!\n");
 
-    while (1)
-    {
-        printf("\nGet ready to speak...\n");
-
-        vTaskDelay(pdMS_TO_TICKS(3000));
-
-        printf("Recording started!\n");
-        led_on();
-
-        esp_err_t result = microphone_record(
-            audio_buffer,
-            TOTAL_SAMPLES
-        );
-
-        led_off();
-
-        if (result != ESP_OK)
-        {
-            printf("Recording failed: %s\n",
-                   esp_err_to_name(result));
-
-            vTaskDelay(pdMS_TO_TICKS(2000));
-            continue;
-        }
-
-        printf("Recording complete!\n");
-
-        printf("Samples recorded: %d\n",
-               TOTAL_SAMPLES);
-
-        printf("Audio size: %u bytes\n",
-               (unsigned)sizeof(audio_buffer));
-
-        int64_t total = 0;
-        int32_t peak = 0;
-        int clipped = 0;
-
-        for (int i = 0; i < TOTAL_SAMPLES; i++)
-        {
-            int32_t value = audio_buffer[i];
-
-            if (value < 0)
-                value = -value;
-
-            total += value;
-
-            if (value > peak)
-                peak = value;
-
-            if (value >= 32767)
-                clipped++;
-        }
-
-        printf("Average audio level: %ld\n",
-               (long)(total / TOTAL_SAMPLES));
-
-        printf("Peak audio level: %ld\n",
-               (long)peak);
-
-        printf("Full-scale samples: %d\n", clipped);
-
-        vTaskDelay(pdMS_TO_TICKS(5000));
-    }
+#if AUDIO_DIAGNOSTIC_MODE
+    run_audio_diagnostic();
+#else
+    run_original_loop();
+#endif
 }

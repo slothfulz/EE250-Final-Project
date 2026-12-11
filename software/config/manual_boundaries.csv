@@ -1,0 +1,8 @@
+source_basename,segment_number,start_time_seconds,end_time_seconds,notes
+Wachee slow (2).wav,1,0.90,1.78,"Exclude the two introductory riffs; retain the first large+small riff pair"
+Wachee slow (2).wav,2,2.95,4.07,"Large+small riff pair"
+Wachee slow (2).wav,3,5.10,5.98,"Large+small riff pair"
+Wachee fast(2).wav,1,1.12,1.67,"Manually verified repetition 1"
+Wachee fast(2).wav,2,1.67,2.00,"Manually verified repetition 2"
+Wachee fast(2).wav,3,2.00,2.30,"Manually verified repetition 3"
+Wachee fast(2).wav,4,2.30,2.69,"Manually verified repetition 4; file-specific count override"

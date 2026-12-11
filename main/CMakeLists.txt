@@ -3,6 +3,7 @@ idf_component_register(
         "main.c"
         "led.c"
         "microphone.c"
+        "audio_diagnostics.c"
 
     INCLUDE_DIRS "."
 

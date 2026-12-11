@@ -6,7 +6,7 @@
 #include "esp_err.h"
 
 #define SAMPLE_RATE 16000
-#define RECORD_SECONDS 3
+#define RECORD_SECONDS 4
 #define TOTAL_SAMPLES (SAMPLE_RATE * RECORD_SECONDS)
 
 void microphone_init(void);

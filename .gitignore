@@ -1,0 +1,17 @@
+# ESP-IDF generated output
+build/
+sdkconfig.old
+
+# Local OS/editor files
+.DS_Store
+.vscode/
+
+# Keep generated software artifacts and local recordings out of GitHub.
+software/data/preprocessed_16k_mono/
+software/data/features/
+software/data/raw/
+software/data/segmented/*.wav
+software/data/standardized/*.wav
+software/outputs/
+software/results/
+software/work/

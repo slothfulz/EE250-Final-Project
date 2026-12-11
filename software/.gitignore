@@ -1,0 +1,24 @@
+# Local Python and editor state
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]
+.DS_Store
+
+# Generated model artifacts and reports
+work/
+outputs/
+results/
+data/preprocessed_16k_mono/
+data/features/
+
+# Audio recordings are kept locally and are not required for the source checkout.
+data/raw/
+data/segmented/*.wav
+data/standardized/*.wav
+*.wav
+*.m4a
+
+# Local dashboard/runtime files
+dashboard/*.webm
+dashboard/*.wav

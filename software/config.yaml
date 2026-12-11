@@ -1,0 +1,14 @@
+audio:
+  sample_rate: 16000
+  channels: 1
+  sample_width_bits: 16
+segmentation:
+  frame_ms: 25
+  hop_ms: 10
+  activity_db_below_peak: 35
+  min_speech_ms: 180
+  merge_gap_ms: 220
+  padding_ms: 50
+  min_segment_ms: 250
+  max_segment_ms: 5000
+  expected_repetitions: {fast: 3, normal: 4, slow: 3}
