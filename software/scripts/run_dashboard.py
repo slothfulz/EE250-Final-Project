@@ -19,6 +19,12 @@ from src.pronunciation_assessment import assess_wav
 from src.iot_protocol import LedController, feedback_payload
 from src.mqtt_bridge import MqttBridge
 
+import socket
+import threading
+import wave
+
+from src.iot_protocol import decode_audio_frame
+
 
 def reference_path(manifest: Path, reference_root: Path | None, target_word: str) -> Path:
     """Return the first existing prepared reference WAV for a target word."""
@@ -70,6 +76,9 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def do_POST(self):
+        if self.path == "/api/device-record":
+            self.handle_device_record()
+            return
         if self.path == "/api/command":
             self.handle_command(); return
         if self.path != "/api/assess":
@@ -114,6 +123,90 @@ class Handler(BaseHTTPRequestHandler):
             for path in (temporary_input.name if temporary_input else None, temporary_wav):
                 if path:
                     Path(path).unlink(missing_ok=True)
+
+    def handle_device_record(self):
+        if not DEVICE_LOCK.acquire(blocking=False):
+            self.send_error(409, "Recording already in progress")
+            return
+
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+
+            if not 0 < length <= 8192:
+                raise ValueError("Invalid request size")
+
+            command = json.loads(self.rfile.read(length))
+
+            if self.mqtt is None or not self.mqtt.client.is_connected():
+                raise RuntimeError("MQTT broker is not connected")
+
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+                server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+
+                server.bind(("172.20.10.14", 5000))
+                server.listen(1)
+                server.settimeout(12)
+
+                self.mqtt.publish_json(
+                    self.mqtt.topics.command,
+                    {
+                        "action": "start",
+                        "attempt_id": command["attempt_id"],
+                        "target_word": command["target_word"]
+                    }
+                )
+
+                connection, _ = server.accept()
+
+                with connection:
+                    connection.settimeout(10)
+
+                    with connection.makefile("rb") as stream:
+                        header, payload = decode_audio_frame(stream)
+
+            if (
+                header["sample_rate"] != 16000
+                or header["bits"] != 16
+                or header["channels"] != 1
+                or not 0 < len(payload) <= 128000
+                or len(payload) % 2 != 0
+            ):
+                raise ValueError("Invalid audio format")
+
+            output_dir = Path("received_audio")
+            output_dir.mkdir(exist_ok=True)
+
+            output = output_dir / f"{uuid.uuid4().hex}.wav"
+
+            with wave.open(str(output), "wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(16000)
+                wav.writeframes(payload)
+
+            print(f"ESP32 recording saved: {output}")
+
+            body = output.read_bytes()
+
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/wav")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        except Exception as exc:
+            body = json.dumps({
+                "error": f"Recording failed: {exc}"
+            }).encode()
+
+            self.send_response(400)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        finally:
+            DEVICE_LOCK.release()
 
     def handle_command(self):
         try:
@@ -162,6 +255,7 @@ def main() -> int:
     print(f"Dashboard: http://127.0.0.1:{args.port}")
     server.serve_forever(); return 0
 
+DEVICE_LOCK = threading.Lock()
 
 if __name__ == "__main__":
     raise SystemExit(main())

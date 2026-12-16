@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 
 from src.iot_protocol import feedback_payload, status_payload, target_payload
@@ -21,12 +22,28 @@ class MqttBridge:
         self.client = None
 
     def connect(self) -> None:
+        import os
+
         try:
             import paho.mqtt.client as mqtt
         except ImportError as exc:
-            raise RuntimeError("Install paho-mqtt to use live MQTT; simulation uses payload helpers directly") from exc
+            raise RuntimeError(
+                "Install paho-mqtt to use live MQTT"
+            ) from exc
+
         self.client = mqtt.Client()
-        self.client.connect(self.host, self.port, keepalive=60)
+
+        self.client.username_pw_set(
+            "lingua",
+            os.environ["MQTT_PASSWORD"]
+        )
+
+        self.client.connect(
+            self.host,
+            self.port,
+            keepalive=60
+        )
+
         self.client.loop_start()
 
     def publish_json(self, topic: str, payload: dict[str, object], retain: bool = False) -> None:

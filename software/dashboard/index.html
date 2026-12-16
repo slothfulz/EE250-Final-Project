@@ -192,38 +192,55 @@
     renderTrend();
 
     $('start').onclick = async () => {
+      attemptId = 'attempt_' + Date.now();
+      blob = null;
+
+      $('start').disabled = true;
+      $('target').disabled = true;
+      $('assess').disabled = true;
+      $('redo').disabled = true;
+      $('result').innerHTML = '';
+
+      $('status').textContent = 'Recording with ESP32...';
+      $('status').className = 'recording status-line';
+
       try {
-        if (!navigator.mediaDevices?.getUserMedia) throw Error('Microphone recording is not supported by this browser.');
-        stream = await navigator.mediaDevices.getUserMedia({audio: true});
-        attemptId = 'attempt_' + Date.now();
-        await command('start');
-        recorder = new MediaRecorder(stream);
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        analyser = audioContext.createAnalyser();
-        analyser.fftSize = 2048;
-        audioContext.createMediaStreamSource(stream).connect(analyser);
-        chunks = [];
-        recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-        recorder.onstop = () => {
-          blob = new Blob(chunks, {type: recorder.mimeType || 'audio/webm'});
-          stream.getTracks().forEach(track => track.stop());
-          stopSignal();
+          const response = await fetch('/api/device-record', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                  attempt_id: attemptId,
+                  target_word: $('target').value
+              })
+          });
+
+          if (!response.ok) {
+              const error = await response.json();
+              throw Error(error.error);
+          }
+
+          blob = await response.blob();
+
+          $('status').textContent = 'Recording received. Processing...';
+          $('status').className = 'status-line';
+
           $('assess').disabled = false;
-        };
-        recorder.start();
-        drawSignal();
-        $('target').disabled = true;
-        $('start').disabled = true;
-        $('stop').disabled = false;
-        $('status').textContent = 'Recording…';
-        $('status').className = 'recording status-line';
+          $('assess').click();
+
       } catch (error) {
-        if (stream) stream.getTracks().forEach(track => track.stop());
-        stopSignal();
-        $('status').textContent = error.message;
-        $('status').className = 'status-line';
+          $('status').textContent = error.message;
+          $('status').className = 'status-line';
+          $('start').disabled = false;
+          $('target').disabled = false;
       }
-    };
+  };
+
+  $('stop').hidden = true;
+  $('signal').closest('section').hidden = true;
+      
+        
 
     $('stop').onclick = async () => {
       try {

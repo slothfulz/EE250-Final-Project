@@ -15,3 +15,7 @@ software/data/standardized/*.wav
 software/outputs/
 software/results/
 software/work/
+
+# Local firmware settings and downloaded dependencies
+/main/wifi_credentials.h
+/managed_components/
