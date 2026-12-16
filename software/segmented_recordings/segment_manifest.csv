@@ -1,0 +1,122 @@
+source,output,start_sample,end_sample_exclusive,sample_rate,duration_seconds,review
+wav_recordings/Come here fast (2).wav,fast/Come here fast (2)_01.wav,17200,22480,16000,0.33,Review pronunciation
+wav_recordings/Come here fast (2).wav,fast/Come here fast (2)_02.wav,22480,27280,16000,0.3,Review pronunciation
+wav_recordings/Come here fast (2).wav,fast/Come here fast (2)_03.wav,27280,32240,16000,0.31,Review pronunciation
+wav_recordings/Come here fast (2).wav,fast/Come here fast (2)_04.wav,32240,39520,16000,0.455,Review pronunciation
+wav_recordings/Come here fast.wav,fast/come_here_spk01_fast_seg01.wav,47760,61760,16000,0.875,Review: ambiguous repetitions
+wav_recordings/Come here fast.wav,fast/come_here_spk01_fast_seg02.wav,64560,78400,16000,0.865,Review: ambiguous repetitions
+wav_recordings/Come here fast.wav,fast/come_here_spk01_fast_seg03.wav,78400,90240,16000,0.74,Review: ambiguous repetitions
+wav_recordings/Come here normal (2).wav,normal/come_here_spk02_normal_seg01.wav,23840,34480,16000,0.665,Review: ambiguous repetitions
+wav_recordings/Come here normal (2).wav,normal/come_here_spk02_normal_seg02.wav,35920,47520,16000,0.725,Review: ambiguous repetitions
+wav_recordings/Come here normal (2).wav,normal/come_here_spk02_normal_seg03.wav,47520,61360,16000,0.865,Review: ambiguous repetitions
+wav_recordings/Come here normal (2).wav,normal/come_here_spk02_normal_seg04.wav,62000,75040,16000,0.815,Review: ambiguous repetitions
+wav_recordings/Come here normal.wav,normal/come_here_spk01_normal_seg01.wav,30560,41840,16000,0.705,Review pronunciation
+wav_recordings/Come here normal.wav,normal/come_here_spk01_normal_seg02.wav,60400,72160,16000,0.735,Review pronunciation
+wav_recordings/Come here normal.wav,normal/come_here_spk01_normal_seg03.wav,90000,101120,16000,0.695,Review pronunciation
+wav_recordings/Come here normal.wav,normal/come_here_spk01_normal_seg04.wav,113200,124240,16000,0.69,Review pronunciation
+wav_recordings/Come here slow (2).wav,slow/come_here_spk02_slow_seg01.wav,13760,26560,16000,0.8,Review pronunciation
+wav_recordings/Come here slow (2).wav,slow/come_here_spk02_slow_seg02.wav,50080,63600,16000,0.845,Review pronunciation
+wav_recordings/Come here slow (2).wav,slow/come_here_spk02_slow_seg03.wav,76960,91120,16000,0.885,Review pronunciation
+wav_recordings/Death fast (2).wav,fast/death_spk02_fast_seg01.wav,15200,20400,16000,0.325,Review: ambiguous repetitions
+wav_recordings/Death fast (2).wav,fast/Death fast (2)_02.wav,24000,33360,16000,0.585,Review: ambiguous repetitions
+wav_recordings/Death fast (2).wav,fast/Death fast (2)_03.wav,34640,41200,16000,0.41,Review: ambiguous repetitions
+wav_recordings/Death fast.wav,fast/death_spk01_fast_seg01.wav,17360,29200,16000,0.74,Review: ambiguous repetitions
+wav_recordings/Death fast.wav,fast/death_spk01_fast_seg02.wav,38320,50640,16000,0.77,Review: ambiguous repetitions
+wav_recordings/Death fast.wav,fast/death_spk01_fast_seg03.wav,64000,74560,16000,0.66,Review: ambiguous repetitions
+wav_recordings/Death normal (2).wav,normal/Death normal (2)_01.wav,1200,18000,16000,1.05,Review: ambiguous repetitions
+wav_recordings/Death normal (2).wav,normal/Death normal (2)_02.wav,22800,43600,16000,1.3,Review: ambiguous repetitions
+wav_recordings/Death normal (2).wav,normal/Death normal (2)_03.wav,57760,73200,16000,0.965,Review: ambiguous repetitions
+wav_recordings/Death normal (2).wav,normal/Death normal (2)_04.wav,76400,84160,16000,0.485,Review: ambiguous repetitions
+wav_recordings/Death normal.wav,normal/death_spk01_normal_seg01.wav,8240,18800,16000,0.66,Review pronunciation
+wav_recordings/Death normal.wav,normal/death_spk01_normal_seg02.wav,37360,49920,16000,0.785,Review pronunciation
+wav_recordings/Death normal.wav,normal/death_spk01_normal_seg03.wav,66880,78240,16000,0.71,Review pronunciation
+wav_recordings/Death normal.wav,normal/death_spk01_normal_seg04.wav,93360,105760,16000,0.775,Review pronunciation
+wav_recordings/Death slow (2).wav,slow/death_spk02_slow_seg01.wav,15200,28560,16000,0.835,Review pronunciation
+wav_recordings/Death slow (2).wav,slow/death_spk02_slow_seg02.wav,35440,48400,16000,0.81,Review pronunciation
+wav_recordings/Death slow (2).wav,slow/death_spk02_slow_seg03.wav,52880,66720,16000,0.865,Review pronunciation
+wav_recordings/Death slow.wav,slow/death_spk01_slow_seg01.wav,29760,40160,16000,0.65,Review pronunciation
+wav_recordings/Death slow.wav,slow/death_spk01_slow_seg02.wav,61920,74640,16000,0.795,Review pronunciation
+wav_recordings/Death slow.wav,slow/death_spk01_slow_seg03.wav,94960,109920,16000,0.935,Review pronunciation
+wav_recordings/Good afternoon fast (2).wav,fast/Good afternoon fast (2)_01.wav,17200,29200,16000,0.75,Review: ambiguous repetitions
+wav_recordings/Good afternoon fast (2).wav,fast/Good afternoon fast (2)_02.wav,29280,34880,16000,0.35,Review: ambiguous repetitions
+wav_recordings/Good afternoon fast (2).wav,fast/Good afternoon fast (2)_03.wav,34880,41360,16000,0.405,Review: ambiguous repetitions
+wav_recordings/Good afternoon fast.wav,fast/good_afternoon_spk01_fast_seg01.wav,18000,31760,16000,0.86,Review pronunciation
+wav_recordings/Good afternoon fast.wav,fast/good_afternoon_spk01_fast_seg02.wav,36640,48480,16000,0.74,Review pronunciation
+wav_recordings/Good afternoon fast.wav,fast/good_afternoon_spk01_fast_seg03.wav,54000,66320,16000,0.77,Review pronunciation
+wav_recordings/Good afternoon normal (2).wav,normal/Good afternoon normal (2)_01.wav,10160,24400,16000,0.89,Review: ambiguous repetitions
+wav_recordings/Good afternoon normal (2).wav,normal/Good afternoon normal (2)_02.wav,24880,33440,16000,0.535,Review: ambiguous repetitions
+wav_recordings/Good afternoon normal (2).wav,normal/good_afternoon_spk02_normal_seg03.wav,33440,46400,16000,0.81,Review: ambiguous repetitions
+wav_recordings/Good afternoon normal (2).wav,normal/good_afternoon_spk02_normal_seg04.wav,56480,67280,16000,0.675,Review: ambiguous repetitions
+wav_recordings/Good afternoon normal.wav,normal/good_afternoon_spk01_normal_seg01.wav,17600,30640,16000,0.815,Review pronunciation
+wav_recordings/Good afternoon normal.wav,normal/good_afternoon_spk01_normal_seg02.wav,42800,57680,16000,0.93,Review pronunciation
+wav_recordings/Good afternoon normal.wav,normal/good_afternoon_spk01_normal_seg03.wav,65520,79280,16000,0.86,Review pronunciation
+wav_recordings/Good afternoon normal.wav,normal/good_afternoon_spk01_normal_seg04.wav,89200,103520,16000,0.895,Review pronunciation
+wav_recordings/Good afternoon slow (2).wav,slow/good_afternoon_spk02_slow_seg01.wav,23600,36480,16000,0.805,Review pronunciation
+wav_recordings/Good afternoon slow (2).wav,slow/good_afternoon_spk02_slow_seg02.wav,65440,79280,16000,0.865,Review pronunciation
+wav_recordings/Good afternoon slow (2).wav,slow/good_afternoon_spk02_slow_seg03.wav,86000,99120,16000,0.82,Review pronunciation
+wav_recordings/Good afternoon slow.wav,slow/good_afternoon_spk01_slow_seg01.wav,25280,41120,16000,0.99,Review pronunciation
+wav_recordings/Good afternoon slow.wav,slow/good_afternoon_spk01_slow_seg02.wav,54800,70560,16000,0.985,Review pronunciation
+wav_recordings/Good afternoon slow.wav,slow/Good afternoon slow_03.wav,84400,96160,16000,0.735,Review pronunciation
+wav_recordings/Good morning fast (2).wav,fast/Good morning fast (2)_01.wav,14960,25200,16000,0.64,Review: ambiguous repetitions
+wav_recordings/Good morning fast (2).wav,fast/Good morning fast (2)_02.wav,25440,30960,16000,0.345,Review: ambiguous repetitions
+wav_recordings/Good morning fast (2).wav,fast/Good morning fast (2)_03.wav,30960,38800,16000,0.49,Review: ambiguous repetitions
+wav_recordings/Good morning fast.wav,fast/good_morning_spk01_fast_seg01.wav,6160,20160,16000,0.875,Review: ambiguous repetitions
+wav_recordings/Good morning fast.wav,fast/good_morning_spk01_fast_seg02.wav,62720,77840,16000,0.945,Review: ambiguous repetitions
+wav_recordings/Good morning fast.wav,fast/good_morning_spk01_fast_seg03.wav,118800,132640,16000,0.865,Review: ambiguous repetitions
+wav_recordings/Good morning normal (2).wav,normal/good_morning_spk02_normal_seg01.wav,28400,42320,16000,0.87,Review: ambiguous repetitions
+wav_recordings/Good morning normal (2).wav,normal/good_morning_spk02_normal_seg02.wav,44320,55600,16000,0.705,Review: ambiguous repetitions
+wav_recordings/Good morning normal (2).wav,normal/good_morning_spk02_normal_seg03.wav,55600,66560,16000,0.685,Review: ambiguous repetitions
+wav_recordings/Good morning normal (2).wav,normal/good_morning_spk02_normal_seg04.wav,67120,77440,16000,0.645,Review: ambiguous repetitions
+wav_recordings/Good morning normal.wav,normal/good_morning_spk01_normal_seg01.wav,19520,32160,16000,0.79,Review pronunciation
+wav_recordings/Good morning normal.wav,normal/good_morning_spk01_normal_seg02.wav,36400,57200,16000,1.3,Review pronunciation
+wav_recordings/Good morning normal.wav,normal/good_morning_spk01_normal_seg03.wav,73200,89920,16000,1.045,Review pronunciation
+wav_recordings/Good morning normal.wav,normal/good_morning_spk01_normal_seg04.wav,98080,114720,16000,1.04,Review pronunciation
+wav_recordings/Good morning slow (2).wav,slow/good_morning_spk02_slow_seg01.wav,4800,16320,16000,0.72,Review pronunciation
+wav_recordings/Good morning slow (2).wav,slow/good_morning_spk02_slow_seg02.wav,53120,66720,16000,0.85,Review pronunciation
+wav_recordings/Good morning slow (2).wav,slow/good_morning_spk02_slow_seg03.wav,84400,92800,16000,0.525,Review pronunciation
+wav_recordings/Good morning slow.wav,slow/good_morning_spk01_slow_seg01.wav,18960,38000,16000,1.19,Review pronunciation
+wav_recordings/Good morning slow.wav,slow/good_morning_spk01_slow_seg02.wav,45120,62480,16000,1.085,Review pronunciation
+wav_recordings/Good morning slow.wav,slow/good_morning_spk01_slow_seg03.wav,75520,93840,16000,1.145,Review pronunciation
+wav_recordings/Wachee fast(2).wav,fast/Wachee fast(2)_01.wav,18320,29440,16000,0.695,Review: ambiguous repetitions
+wav_recordings/Wachee fast(2).wav,fast/Wachee fast(2)_02.wav,29440,39120,16000,0.605,Review: ambiguous repetitions
+wav_recordings/Wachee fast(2).wav,fast/Wachee fast(2)_03.wav,39120,50880,16000,0.735,Review: ambiguous repetitions
+wav_recordings/Wachee fast.wav,fast/wachee_spk01_fast_seg01.wav,15760,27520,16000,0.735,Review pronunciation
+wav_recordings/Wachee fast.wav,fast/wachee_spk01_fast_seg02.wav,31520,43440,16000,0.745,Review pronunciation
+wav_recordings/Wachee fast.wav,fast/wachee_spk01_fast_seg03.wav,46800,58800,16000,0.75,Review pronunciation
+wav_recordings/Wachee normal (2).wav,normal/Wachee normal (2)_01.wav,25200,30880,16000,0.355,Review: ambiguous repetitions
+wav_recordings/Wachee normal (2).wav,normal/Wachee normal (2)_02.wav,30880,37440,16000,0.41,Review: ambiguous repetitions
+wav_recordings/Wachee normal (2).wav,normal/wachee_spk02_normal_seg03.wav,38000,49200,16000,0.7,Review: ambiguous repetitions
+wav_recordings/Wachee normal (2).wav,normal/wachee_spk02_normal_seg04.wav,51520,63440,16000,0.745,Review: ambiguous repetitions
+wav_recordings/Wachee normal.wav,normal/wachee_spk01_normal_seg01.wav,17360,29440,16000,0.755,Review pronunciation
+wav_recordings/Wachee normal.wav,normal/wachee_spk01_normal_seg02.wav,39520,52320,16000,0.8,Review pronunciation
+wav_recordings/Wachee normal.wav,normal/wachee_spk01_normal_seg03.wav,64320,78240,16000,0.87,Review pronunciation
+wav_recordings/Wachee normal.wav,normal/wachee_spk01_normal_seg04.wav,87600,98720,16000,0.695,Review pronunciation
+wav_recordings/Wachee slow (2).wav,slow/Wachee slow (2)_01.wav,1200,27360,16000,1.635,Review: ambiguous repetitions
+wav_recordings/Wachee slow (2).wav,slow/wachee_spk02_slow_seg02.wav,46480,59600,16000,0.82,Review: ambiguous repetitions
+wav_recordings/Wachee slow (2).wav,slow/wachee_spk02_slow_seg03.wav,82880,94880,16000,0.75,Review: ambiguous repetitions
+wav_recordings/Wachee slow.wav,slow/wachee_spk01_slow_seg01.wav,19200,32080,16000,0.805,Review pronunciation
+wav_recordings/Wachee slow.wav,slow/wachee_spk01_slow_seg02.wav,45200,59200,16000,0.875,Review pronunciation
+wav_recordings/Wachee slow.wav,slow/wachee_spk01_slow_seg03.wav,70800,84240,16000,0.84,Review pronunciation
+wav_recordings/Water fast 2.wav,fast/Water fast 2_01.wav,1200,14560,16000,0.835,Review: ambiguous repetitions
+wav_recordings/Water fast 2.wav,fast/Water fast 2_02.wav,15120,27920,16000,0.8,Review: ambiguous repetitions
+wav_recordings/Water fast 2.wav,fast/Water fast 2_03.wav,28480,37040,16000,0.535,Review: ambiguous repetitions
+wav_recordings/Water fast.wav,fast/water_spk01_fast_seg01.wav,19920,30560,16000,0.665,Review pronunciation
+wav_recordings/Water fast.wav,fast/water_spk01_fast_seg02.wav,39680,48960,16000,0.58,Review pronunciation
+wav_recordings/Water fast.wav,fast/water_spk01_fast_seg03.wav,54080,65920,16000,0.74,Review pronunciation
+wav_recordings/Water normal 2.wav,normal/water_spk02_normal_seg01.wav,29200,41120,16000,0.745,Review pronunciation
+wav_recordings/Water normal 2.wav,normal/water_spk02_normal_seg02.wav,53120,63200,16000,0.63,Review pronunciation
+wav_recordings/Water normal 2.wav,normal/water_spk02_normal_seg03.wav,67520,78000,16000,0.655,Review pronunciation
+wav_recordings/Water normal 2.wav,normal/water_spk02_normal_seg04.wav,82000,91120,16000,0.57,Review pronunciation
+wav_recordings/Water normal.wav,normal/water_spk01_normal_seg01.wav,387280,400160,16000,0.805,Review: ambiguous repetitions
+wav_recordings/Water normal.wav,normal/water_spk01_normal_seg02.wav,421760,435760,16000,0.875,Review: ambiguous repetitions
+wav_recordings/Water normal.wav,normal/water_spk01_normal_seg03.wav,456400,471040,16000,0.915,Review: ambiguous repetitions
+wav_recordings/Water normal.wav,normal/water_spk01_normal_seg04.wav,488480,505040,16000,1.035,Review: ambiguous repetitions
+wav_recordings/Water slow 2.wav,slow/water_spk02_slow_seg01.wav,42080,56480,16000,0.9,Review: ambiguous repetitions
+wav_recordings/Water slow 2.wav,slow/water_spk02_slow_seg02.wav,89040,104800,16000,0.985,Review: ambiguous repetitions
+wav_recordings/Water slow 2.wav,slow/water_spk02_slow_seg03.wav,138160,151600,16000,0.84,Review: ambiguous repetitions
+wav_recordings/Water slow.wav,slow/water_spk01_slow_seg01.wav,9520,18960,16000,0.59,Review pronunciation
+wav_recordings/Water slow.wav,slow/water_spk01_slow_seg02.wav,50240,61200,16000,0.685,Review pronunciation
+wav_recordings/Water slow.wav,slow/water_spk01_slow_seg03.wav,87600,97440,16000,0.615,Review pronunciation
+wav_recordings/come here slow.wav,slow/come_here_spk01_slow_seg01.wav,17200,29760,16000,0.785,Review pronunciation
+wav_recordings/come here slow.wav,slow/come_here_spk01_slow_seg02.wav,43920,56160,16000,0.765,Review pronunciation
+wav_recordings/come here slow.wav,slow/come here slow_03.wav,77200,86080,16000,0.555,Review pronunciation

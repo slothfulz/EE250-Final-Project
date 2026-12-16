@@ -1,0 +1,122 @@
+old_relative_path,new_relative_path
+fast/Come here fast_01.wav,fast/come_here_spk01_fast_seg01.wav
+fast/Come here fast_02.wav,fast/come_here_spk01_fast_seg02.wav
+fast/Come here fast_03.wav,fast/come_here_spk01_fast_seg03.wav
+fast/Death fast (2)_01.wav,fast/death_spk02_fast_seg01.wav
+fast/Death fast_01.wav,fast/death_spk01_fast_seg01.wav
+fast/Death fast_02.wav,fast/death_spk01_fast_seg02.wav
+fast/Death fast_03.wav,fast/death_spk01_fast_seg03.wav
+fast/Death(2)_02.wav,fast/death_spk02_fast_seg02.wav
+fast/Death_fast(2)_3.wav,fast/death_spk02_fast_seg03.wav
+fast/Good afternoon fast_01.wav,fast/good_afternoon_spk01_fast_seg01.wav
+fast/Good afternoon fast_02.wav,fast/good_afternoon_spk01_fast_seg02.wav
+fast/Good afternoon fast_03.wav,fast/good_afternoon_spk01_fast_seg03.wav
+fast/Good morning fast_01.wav,fast/good_morning_spk01_fast_seg01.wav
+fast/Good morning fast_02.wav,fast/good_morning_spk01_fast_seg02.wav
+fast/Good morning fast_03.wav,fast/good_morning_spk01_fast_seg03.wav
+fast/Wachee fast_01.wav,fast/wachee_spk01_fast_seg01.wav
+fast/Wachee fast_02.wav,fast/wachee_spk01_fast_seg02.wav
+fast/Wachee fast_03.wav,fast/wachee_spk01_fast_seg03.wav
+fast/Wachee_2_1.wav,fast/wachee_spk02_fast_seg01.wav
+fast/Wachee_2_2.wav,fast/wachee_spk02_fast_seg02.wav
+fast/Wachee_2_3.wav,fast/wachee_spk02_fast_seg03.wav
+fast/Water fast_01.wav,fast/water_spk01_fast_seg01.wav
+fast/Water fast_02.wav,fast/water_spk01_fast_seg02.wav
+fast/Water fast_03.wav,fast/water_spk01_fast_seg03.wav
+fast/come_here_2_fast_1(1).wav,fast/come_here_spk02_fast_seg01.wav
+fast/come_here_2_fast_2_revised.wav,fast/come_here_spk02_fast_seg02.wav
+fast/come_here_2_fast_3_revised.wav,fast/come_here_spk02_fast_seg03.wav
+fast/come_here_2_fast_4_revised.wav,fast/come_here_spk02_fast_seg04.wav
+fast/good_afternoon_2_fast_1.wav,fast/good_afternoon_spk02_fast_seg01.wav
+fast/good_afternoon_2_fast_2.wav,fast/good_afternoon_spk02_fast_seg02.wav
+fast/good_afternoon_2_fast_3.wav,fast/good_afternoon_spk02_fast_seg03.wav
+fast/good_morning_2_1.wav,fast/good_morning_spk02_fast_seg01.wav
+fast/goodmorning_2_2.wav,fast/good_morning_spk02_fast_seg02.wav
+fast/goodmorning_2_3.wav,fast/good_morning_spk02_fast_seg03.wav
+fast/water_fast_2_01.wav,fast/water_spk02_fast_seg01.wav
+fast/water_fast_2_02.wav,fast/water_spk02_fast_seg02.wav
+fast/water_fast_2_03.wav,fast/water_spk02_fast_seg03.wav
+normal/Come here normal (2)_01.wav,normal/come_here_spk02_normal_seg01.wav
+normal/Come here normal (2)_02.wav,normal/come_here_spk02_normal_seg02.wav
+normal/Come here normal (2)_03.wav,normal/come_here_spk02_normal_seg03.wav
+normal/Come here normal (2)_04.wav,normal/come_here_spk02_normal_seg04.wav
+normal/Come here normal_01.wav,normal/come_here_spk01_normal_seg01.wav
+normal/Come here normal_02.wav,normal/come_here_spk01_normal_seg02.wav
+normal/Come here normal_03.wav,normal/come_here_spk01_normal_seg03.wav
+normal/Come here normal_04.wav,normal/come_here_spk01_normal_seg04.wav
+normal/Death normal_01.wav,normal/death_spk01_normal_seg01.wav
+normal/Death normal_02.wav,normal/death_spk01_normal_seg02.wav
+normal/Death normal_03.wav,normal/death_spk01_normal_seg03.wav
+normal/Death normal_04.wav,normal/death_spk01_normal_seg04.wav
+normal/Good afternoon normal (2)_01_revised.wav,normal/good_afternoon_spk02_normal_seg01.wav
+normal/Good afternoon normal (2)_02_revised.wav,normal/good_afternoon_spk02_normal_seg02.wav
+normal/Good afternoon normal (2)_03.wav,normal/good_afternoon_spk02_normal_seg03.wav
+normal/Good afternoon normal (2)_04.wav,normal/good_afternoon_spk02_normal_seg04.wav
+normal/Good afternoon normal_01.wav,normal/good_afternoon_spk01_normal_seg01.wav
+normal/Good afternoon normal_02.wav,normal/good_afternoon_spk01_normal_seg02.wav
+normal/Good afternoon normal_03.wav,normal/good_afternoon_spk01_normal_seg03.wav
+normal/Good afternoon normal_04.wav,normal/good_afternoon_spk01_normal_seg04.wav
+normal/Good morning normal (2)_01.wav,normal/good_morning_spk02_normal_seg01.wav
+normal/Good morning normal (2)_02.wav,normal/good_morning_spk02_normal_seg02.wav
+normal/Good morning normal (2)_03.wav,normal/good_morning_spk02_normal_seg03.wav
+normal/Good morning normal (2)_04.wav,normal/good_morning_spk02_normal_seg04.wav
+normal/Good morning normal_01.wav,normal/good_morning_spk01_normal_seg01.wav
+normal/Good morning normal_02.wav,normal/good_morning_spk01_normal_seg02.wav
+normal/Good morning normal_03.wav,normal/good_morning_spk01_normal_seg03.wav
+normal/Good morning normal_04.wav,normal/good_morning_spk01_normal_seg04.wav
+normal/Wachee normal (2)_03.wav,normal/wachee_spk02_normal_seg03.wav
+normal/Wachee normal (2)_04.wav,normal/wachee_spk02_normal_seg04.wav
+normal/Wachee normal_01.wav,normal/wachee_spk01_normal_seg01.wav
+normal/Wachee normal_02.wav,normal/wachee_spk01_normal_seg02.wav
+normal/Wachee normal_03.wav,normal/wachee_spk01_normal_seg03.wav
+normal/Wachee normal_04.wav,normal/wachee_spk01_normal_seg04.wav
+normal/Wachee_normal_2_beginning_01.wav,normal/wachee_spk02_normal_seg01.wav
+normal/Wachee_normal_2_beginning_02.wav,normal/wachee_spk02_normal_seg02.wav
+normal/Water normal 2_01.wav,normal/water_spk02_normal_seg01.wav
+normal/Water normal 2_02.wav,normal/water_spk02_normal_seg02.wav
+normal/Water normal 2_03.wav,normal/water_spk02_normal_seg03.wav
+normal/Water normal 2_04.wav,normal/water_spk02_normal_seg04.wav
+normal/Water normal_01.wav,normal/water_spk01_normal_seg01.wav
+normal/Water normal_02.wav,normal/water_spk01_normal_seg02.wav
+normal/Water normal_03.wav,normal/water_spk01_normal_seg03.wav
+normal/Water normal_04.wav,normal/water_spk01_normal_seg04.wav
+normal/death_normal_2_01.wav,normal/death_spk02_normal_seg01.wav
+normal/death_normal_2_02.wav,normal/death_spk02_normal_seg02.wav
+normal/death_normal_2_03.wav,normal/death_spk02_normal_seg03.wav
+normal/death_normal_2_04.wav,normal/death_spk02_normal_seg04.wav
+slow/Come here slow (2)_01.wav,slow/come_here_spk02_slow_seg01.wav
+slow/Come here slow (2)_02.wav,slow/come_here_spk02_slow_seg02.wav
+slow/Come here slow (2)_03.wav,slow/come_here_spk02_slow_seg03.wav
+slow/Death slow (2)_01.wav,slow/death_spk02_slow_seg01.wav
+slow/Death slow (2)_02.wav,slow/death_spk02_slow_seg02.wav
+slow/Death slow (2)_03.wav,slow/death_spk02_slow_seg03.wav
+slow/Death slow_01.wav,slow/death_spk01_slow_seg01.wav
+slow/Death slow_02.wav,slow/death_spk01_slow_seg02.wav
+slow/Death slow_03.wav,slow/death_spk01_slow_seg03.wav
+slow/Good afternoon slow (2)_01.wav,slow/good_afternoon_spk02_slow_seg01.wav
+slow/Good afternoon slow (2)_02.wav,slow/good_afternoon_spk02_slow_seg02.wav
+slow/Good afternoon slow (2)_03.wav,slow/good_afternoon_spk02_slow_seg03.wav
+slow/Good afternoon slow _03.wav,slow/good_afternoon_spk01_slow_seg03.wav
+slow/Good afternoon slow_01.wav,slow/good_afternoon_spk01_slow_seg01.wav
+slow/Good afternoon slow_02.wav,slow/good_afternoon_spk01_slow_seg02.wav
+slow/Good morning slow (2)_01.wav,slow/good_morning_spk02_slow_seg01.wav
+slow/Good morning slow (2)_02.wav,slow/good_morning_spk02_slow_seg02.wav
+slow/Good morning slow (2)_03.wav,slow/good_morning_spk02_slow_seg03.wav
+slow/Good morning slow_01.wav,slow/good_morning_spk01_slow_seg01.wav
+slow/Good morning slow_02.wav,slow/good_morning_spk01_slow_seg02.wav
+slow/Good morning slow_03.wav,slow/good_morning_spk01_slow_seg03.wav
+slow/Wachee slow (2)_02.wav,slow/wachee_spk02_slow_seg02.wav
+slow/Wachee slow (2)_03.wav,slow/wachee_spk02_slow_seg03.wav
+slow/Wachee slow(2)_01.wav,slow/wachee_spk02_slow_seg01.wav
+slow/Wachee slow_01.wav,slow/wachee_spk01_slow_seg01.wav
+slow/Wachee slow_02.wav,slow/wachee_spk01_slow_seg02.wav
+slow/Wachee slow_03.wav,slow/wachee_spk01_slow_seg03.wav
+slow/Water slow 2_01.wav,slow/water_spk02_slow_seg01.wav
+slow/Water slow 2_02.wav,slow/water_spk02_slow_seg02.wav
+slow/Water slow 2_03.wav,slow/water_spk02_slow_seg03.wav
+slow/Water slow_01.wav,slow/water_spk01_slow_seg01.wav
+slow/Water slow_02.wav,slow/water_spk01_slow_seg02.wav
+slow/Water slow_03.wav,slow/water_spk01_slow_seg03.wav
+slow/come here slow_01.wav,slow/come_here_spk01_slow_seg01.wav
+slow/come here slow_02.wav,slow/come_here_spk01_slow_seg02.wav
+slow/come_here_slow_03.wav,slow/come_here_spk01_slow_seg03.wav
