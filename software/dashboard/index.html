@@ -30,7 +30,7 @@
     .trend-item small { color: #5f6368; }
     .band { font-weight: 650; }
     #signal { display: block; width: 100%; max-width: 760px; height: 180px;
-              background: #111827; border-radius: 8px; }
+              background: #111827; border: 1px solid #374151; border-radius: 8px; }
     .meter { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: .6rem; }
     #level-bar { display: block; height: 100%; width: 0%; background: #2f80ed; transition: width 80ms linear; }
     .status-line { min-height: 1.5em; }
@@ -62,7 +62,8 @@
       <h2 id="microphone-heading">Microphone signal</h2>
       <canvas id="signal" width="760" height="180" aria-label="Live microphone waveform"></canvas>
       <div class="meter" aria-hidden="true"><span id="level-bar"></span></div>
-      <p id="level-text" class="subtle">Input level: idle</p>
+      <p id="level-text" class="subtle">Input level: idle. The visualizer activates when recording starts.</p>
+      <p class="subtle">This is a live microphone preview. The assessed recording may come from the ESP32 when hardware capture is enabled.</p>
     </section>
 
     <button id="start">Start recording</button>
@@ -157,11 +158,46 @@
       animationFrame = requestAnimationFrame(drawSignal);
     }
 
+    function drawIdleSignal() {
+      const canvas = $('signal');
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#111827';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.lineWidth = 2;
+      context.strokeStyle = '#334155';
+      context.beginPath();
+      context.moveTo(0, canvas.height / 2);
+      context.lineTo(canvas.width, canvas.height / 2);
+      context.stroke();
+    }
+
+    async function startSignal() {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        $('level-text').textContent = 'Input visualizer unavailable: microphone access is not supported here.';
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({audio: true});
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaStreamSource(stream);
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.78;
+        source.connect(analyser);
+        $('level-text').textContent = 'Input level: listening…';
+        drawSignal();
+      } catch (error) {
+        $('level-text').textContent = 'Input visualizer unavailable: ' + (error.name || 'microphone permission was denied') + '.';
+      }
+    }
+
     function stopSignal() {
       if (animationFrame) cancelAnimationFrame(animationFrame);
       animationFrame = null;
       if (audioContext) audioContext.close();
       audioContext = null; analyser = null;
+      if (stream) stream.getTracks().forEach(track => track.stop());
+      stream = null;
       $('level-bar').style.width = '0%';
       $('level-text').textContent = 'Input level: stopped';
     }
@@ -188,8 +224,9 @@
     $('reference').onerror = () => {
       $('reference-status').textContent = 'No playable reference was found for this target.';
     };
-    loadReference();
-    renderTrend();
+  loadReference();
+  renderTrend();
+  drawIdleSignal();
 
     $('start').onclick = async () => {
       attemptId = 'attempt_' + Date.now();
@@ -200,6 +237,8 @@
       $('assess').disabled = true;
       $('redo').disabled = true;
       $('result').innerHTML = '';
+      $('signal').closest('section').hidden = false;
+      startSignal();
 
       $('status').textContent = 'Recording with ESP32...';
       $('status').className = 'recording status-line';
@@ -222,6 +261,7 @@
           }
 
           blob = await response.blob();
+          stopSignal();
 
           $('status').textContent = 'Recording received. Processing...';
           $('status').className = 'status-line';
@@ -238,7 +278,6 @@
   };
 
   $('stop').hidden = true;
-  $('signal').closest('section').hidden = true;
       
         
 
